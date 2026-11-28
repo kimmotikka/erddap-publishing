@@ -1,0 +1,8 @@
+__pycache__/
+.DS_Store
+# per-machine state and backups written by erddap_publish.py / glider_publish_L0.sh
+.state_*.json
+publish.yaml.bak_*
+publish.yaml.new
+# generated from the files on each build
+datasets.d/

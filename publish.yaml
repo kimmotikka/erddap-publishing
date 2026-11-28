@@ -1,0 +1,134 @@
+# Which glider missions/levels are published on ERDDAP.
+#
+#   python fmi/erddap_publish.py status            # what exists / what is selected
+#   python fmi/erddap_publish.py build             # stage files + write datasets.xml (local)
+#   python fmi/erddap_publish.py push --target remote
+#
+# Levels (the first existing directory under <source>/<MISSION>/ is used):
+#   raw       L0-raw                        full-resolution raw OG1 timeseries
+#   L0        L0-timeseries, L0             timeseries, automatic QC
+#   L1        L1-timeseries, L1             timeseries, QC flags (+ corrections)
+#   profiles  L1-profiles                   binned profiles (N_PROF x N_LEVELS)
+#   grid      L1-gridfiles, L1-grid         gridded section (time x depth)
+#
+# Dataset IDs are <MISSION>_<level>, e.g. BS20251_raw.  `primary: <level>` also
+# publishes that level as plain <MISSION>, which is what the mission web_link
+# (https://ocean-erddap.fmi.fi/erddap/tabledap/<MISSION>.html) points at.
+# `hide: [level, ...]` keeps a dataset defined but active="false" (taken offline).
+# `file: <glob>` picks one file when a level directory holds several.
+
+source: /Users/tikkak/data/glider/nc_og1
+
+targets:
+  local:
+    repo: /Users/tikkak/sw/erddap-gold-standard     # docker-compose dir
+    url: http://localhost:8080/erddap
+  remote:
+    host: erddap-service                            # ~/.ssh/config -> erddap@ocean-erddap.fmi.fi
+    repo: /home/erddap/erddap-gold-standard
+    container: erddap                               # docker container name
+    url: http://ocean-erddap.fmi.fi:8080/erddap     # https://ocean-erddap.fmi.fi times out from the FMI desktop
+
+# Path inside the container (both servers mount <repo>/datasets as /datasets)
+container_data_dir: /datasets/gliderdata/og1
+
+missions:
+  ALAND2016:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  BS2016:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  BS2017:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  BS2019:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  BS20201:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  BS20202:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  BS20211:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  BS20212:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  BS20213:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  BS20221:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  BS20231:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  BS20232:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  BS20241:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  BS20251:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  BS20252:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  BS20261:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  BS20262:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  GB2023:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  GOOM2022:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  LGSK2017:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  LGSK2023:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  RB2026:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  TVAR20233:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  TVAR20242:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  TVAR20261A:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  TVAR20261K:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  TVAR20262K:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  UTO2024:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  UTO20251:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  UTO20261:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  VIMMA2019:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  VISIO2025:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
+  VISIO2026:
+    levels: [L0]
+    file: "unit_*_P_L0.nc"
