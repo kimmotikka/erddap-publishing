@@ -112,6 +112,7 @@ Every file must have the global attributes `deployment_id` (the mission code), `
 | file | what |
 |---|---|
 | [glider_publish.sh](glider_publish.sh) | main commands: `status`, `update`, `server`, `check` |
+| [erddap_update_nc.sh](erddap_update_nc.sh) | replace only the NetCDF file of an existing dataset (after QC revisions); md5 + variable check, backup, `--rollback` |
 | [glider_publish_L0.sh](glider_publish_L0.sh) | L0 publishing from a mission list, and `delete` |
 | [erddap_publish.py](erddap_publish.py) | the implementation (XML generation, upload, checks) |
 | [publish.yaml](publish.yaml) | data/server paths and the mission selection |

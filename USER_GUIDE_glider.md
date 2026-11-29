@@ -92,6 +92,14 @@ directory), then run `fmi/glider_publish.sh update`. Files whose size or modific
 changed are uploaded again. Uploads go to `<name>.part` and are then renamed, so ERDDAP never
 reads a half-copied file. Unchanged datasets are not reloaded.
 
+**Data-only replacement, same variables:** `fmi/erddap_update_nc.sh MISSION ...` swaps just
+the NetCDF file of an existing `<MISSION>_L0` dataset and leaves `datasets.xml` alone. It
+checks the name against `fileNameRegex`, compares the variable list with the served file
+(a missing variable stops it, a new one only warns), skips files whose md5 is unchanged,
+keeps the old file in `~/erddap_backups/<datasetID>/` on the server, flags the dataset and
+waits until ERDDAP serves the new file. `-n` is a dry run; `--rollback MISSION` restores the
+last backup. A new variable (warning) needs `glider_publish.sh update` to reach the XML.
+
 ## 4. Take a dataset offline or remove it
 
 | Goal | Edit publish.yaml | Effect after `update` |
